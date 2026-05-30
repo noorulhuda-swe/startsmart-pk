@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StartSmart PK — Build Your Business from Zero</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0d0d;
+  --bg2: #141414;
+  --bg3: #1a1a1a;
+  --white: #f2f0eb;
+  --orange: #ff6b2b;
+  --orange-dim: rgba(255,107,43,0.12);
+  --orange-mid: #ff8c55;
+  --yellow: #ffc940;
+  --teal: #00c9a7;
+  --blue: #4a9eff;
+  --pink: #ff4f9a;
+  --border: rgba(255,255,255,0.07);
+  --text-muted: rgba(242,240,235,0.45);
+  --text-body: rgba(242,240,235,0.75);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Karla', sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* NOISE OVERLAY */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none; opacity: 0.4;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 5%;
+  background: rgba(13,13,13,0.88);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.4rem; font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.nav-logo span { color: var(--orange); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  color: var(--text-muted); text-decoration: none;
+  font-size: 0.85rem; font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--orange); }
+.nav-cta {
+  background: var(--orange); color: var(--bg);
+  padding: 0.5rem 1.2rem; border-radius: 4px;
+  font-weight: 700; font-size: 0.85rem;
+  text-decoration: none; transition: opacity 0.2s;
+}
+.nav-cta:hover { opacity: 0.85; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: flex-start;
+  padding: 8rem 5% 5rem;
+  position: relative; overflow: hidden;
+}
+.hero-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(255,107,43,0.18) 0%, transparent 70%);
+  top: 10%; right: -10%; pointer-events: none;
+  animation: pulse 4s ease-in-out infinite alternate;
+}
+.hero-glow2 {
+  position: absolute;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(0,201,167,0.1) 0%, transparent 70%);
+  bottom: 10%; left: 20%; pointer-events: none;
+  animation: pulse 5s 1s ease-in-out infinite alternate;
+}
+@keyframes pulse { from { transform: scale(1); } to { transform: scale(1.15); } }
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--orange-dim);
+  border: 1px solid rgba(255,107,43,0.3);
+  color: var(--orange-mid);
+  font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.4rem 1rem; border-radius: 2rem;
+  margin-bottom: 2rem;
+  animation: fadeUp 0.7s ease both;
+}
+.hero-tag::before { content: '🇵🇰'; font-size: 1rem; }
+
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 800; line-height: 0.95;
+  letter-spacing: -0.04em;
+  max-width: 900px;
+  animation: fadeUp 0.7s 0.1s ease both;
+}
+.hero h1 .accent { color: var(--orange); }
+.hero h1 .line2 { display: block; color: var(--text-muted); }
+
+.hero-sub {
+  font-size: 1.15rem; line-height: 1.8;
+  color: var(--text-body); max-width: 550px;
+  margin: 2rem 0 2.5rem;
+  animation: fadeUp 0.7s 0.2s ease both;
+}
+
+.hero-stats {
+  display: flex; gap: 3rem; flex-wrap: wrap;
+  animation: fadeUp 0.7s 0.3s ease both;
+  margin-bottom: 2.5rem;
+}
+.hero-stat .num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem; font-weight: 800; color: var(--orange);
+}
+.hero-stat .lbl { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.1rem; }
+
+.hero-btns {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  animation: fadeUp 0.7s 0.4s ease both;
+}
+.btn-main {
+  background: var(--orange); color: var(--bg);
+  padding: 0.9rem 2.2rem; border-radius: 6px;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.95rem; font-weight: 700;
+  text-decoration: none; display: inline-block;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-main:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255,107,43,0.35); }
+.btn-outline {
+  background: transparent; color: var(--white);
+  padding: 0.9rem 2.2rem; border-radius: 6px;
+  border: 1px solid var(--border);
+  font-size: 0.95rem; font-weight: 500;
+  text-decoration: none; display: inline-block;
+  transition: border-color 0.2s;
+}
+.btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+
+/* SECTION BASE */
+section { padding: 6rem 5%; position: relative; }
+.sec-label {
+  font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--orange); margin-bottom: 0.8rem;
+}
+.sec-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 800; line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+}
+.sec-sub { font-size: 1rem; color: var(--text-body); line-height: 1.8; max-width: 580px; }
+
+/* FILTER TABS */
+.filter-bar {
+  display: flex; gap: 0.6rem; flex-wrap: wrap;
+  margin: 2.5rem 0;
+}
+.filter-btn {
+  padding: 0.5rem 1.2rem; border-radius: 2rem;
+  border: 1px solid var(--border);
+  background: transparent; color: var(--text-muted);
+  font-family: 'Karla', sans-serif;
+  font-size: 0.85rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--orange); border-color: var(--orange);
+  color: var(--bg);
+}
+
+/* BUSINESS CARDS GRID */
+.biz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+}
+.biz-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden;
+  transition: transform 0.25s, border-color 0.25s;
+  display: flex; flex-direction: column;
+}
+.biz-card:hover { transform: translateY(-5px); border-color: rgba(255,107,43,0.4); }
+.biz-card-top {
+  padding: 1.8rem 1.8rem 0;
+  display: flex; align-items: flex-start; justify-content: space-between;
+}
+.biz-icon { font-size: 2.2rem; }
+.biz-badge {
+  font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.3rem 0.8rem; border-radius: 2rem;
+}
+.badge-hot { background: rgba(255,107,43,0.15); color: var(--orange); border: 1px solid rgba(255,107,43,0.3); }
+.badge-ai { background: rgba(74,158,255,0.12); color: var(--blue); border: 1px solid rgba(74,158,255,0.3); }
+.badge-ecom { background: rgba(255,201,64,0.12); color: var(--yellow); border: 1px solid rgba(255,201,64,0.3); }
+.badge-content { background: rgba(255,79,154,0.12); color: var(--pink); border: 1px solid rgba(255,79,154,0.3); }
+.badge-free { background: rgba(0,201,167,0.12); color: var(--teal); border: 1px solid rgba(0,201,167,0.3); }
+
+.biz-card-body { padding: 1.2rem 1.8rem; flex: 1; }
+.biz-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.2rem; font-weight: 700;
+  margin-bottom: 0.4rem; color: var(--white);
+}
+.biz-tagline { font-size: 0.82rem; color: var(--orange); font-weight: 600; margin-bottom: 0.8rem; }
+.biz-desc { font-size: 0.88rem; line-height: 1.75; color: var(--text-body); margin-bottom: 1.2rem; }
+
+.biz-meta { display: flex; gap: 1.2rem; margin-bottom: 1.2rem; flex-wrap: wrap; }
+.meta-item { display: flex; flex-direction: column; }
+.meta-val { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; color: var(--white); }
+.meta-key { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.1rem; }
+
+/* STEPS */
+.steps { margin-bottom: 1.2rem; }
+.steps-title { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.7rem; }
+.step-row { display: flex; gap: 0.7rem; align-items: flex-start; margin-bottom: 0.5rem; }
+.step-dot {
+  min-width: 20px; height: 20px;
+  background: var(--orange-dim); border: 1px solid rgba(255,107,43,0.4);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 0.65rem; font-weight: 700; color: var(--orange);
+  margin-top: 2px;
+}
+.step-text { font-size: 0.85rem; color: var(--text-body); line-height: 1.6; }
+
+/* LINKS */
+.biz-links { padding: 1.2rem 1.8rem; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.5rem; }
+.link-row { display: flex; align-items: center; gap: 0.6rem; }
+.link-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); min-width: 70px; }
+.biz-link {
+  font-size: 0.85rem; color: var(--orange-mid);
+  text-decoration: none; font-weight: 500;
+  transition: color 0.2s;
+}
+.biz-link:hover { color: var(--orange); text-decoration: underline; }
+
+/* TOOLS SECTION */
+.tools-section { background: var(--bg2); }
+.tools-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem; max-width: 1200px; margin-top: 3rem;
+}
+.tool-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px; padding: 1.3rem;
+  display: flex; align-items: center; gap: 1rem;
+  text-decoration: none;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.tool-card:hover { transform: translateY(-3px); border-color: rgba(255,107,43,0.3); }
+.tool-icon { font-size: 1.8rem; min-width: 36px; }
+.tool-name { font-weight: 700; font-size: 0.9rem; color: var(--white); margin-bottom: 0.2rem; }
+.tool-use { font-size: 0.78rem; color: var(--text-muted); }
+
+/* INCOME TABLE */
+.income-section { background: var(--bg); }
+.income-table {
+  max-width: 900px; margin-top: 3rem;
+  border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+}
+.income-row {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+}
+.income-row:last-child { border-bottom: none; }
+.income-row.header {
+  background: var(--bg3);
+  font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-muted);
+}
+.income-row:not(.header):hover { background: rgba(255,107,43,0.04); }
+.biz-name-cell { font-weight: 600; font-size: 0.95rem; display: flex; align-items: center; gap: 0.6rem; }
+.income-val { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; }
+.income-val.good { color: var(--teal); }
+.income-val.mid { color: var(--yellow); }
+.difficulty { font-size: 0.8rem; }
+.diff-easy { color: var(--teal); }
+.diff-med { color: var(--yellow); }
+.diff-hard { color: var(--orange); }
+.time-val { font-size: 0.85rem; color: var(--text-body); }
+
+/* ROADMAP */
+.roadmap-section { background: var(--bg2); }
+.roadmap {
+  max-width: 800px; margin-top: 3rem;
+  position: relative;
+}
+.roadmap::before {
+  content: '';
+  position: absolute; left: 19px; top: 0; bottom: 0;
+  width: 2px; background: linear-gradient(to bottom, var(--orange), var(--teal));
+}
+.rm-item {
+  display: flex; gap: 1.5rem;
+  margin-bottom: 2.5rem; position: relative;
+}
+.rm-dot {
+  min-width: 40px; height: 40px;
+  background: var(--bg2); border: 2px solid var(--orange);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.85rem;
+  color: var(--orange); position: relative; z-index: 1;
+}
+.rm-content { padding-top: 0.5rem; }
+.rm-week { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange); margin-bottom: 0.3rem; }
+.rm-title { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+.rm-desc { font-size: 0.88rem; color: var(--text-body); line-height: 1.7; }
+
+/* FOOTER */
+footer {
+  background: #080808; padding: 3rem 5%;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+.footer-logo { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; margin-bottom: 0.8rem; }
+.footer-logo span { color: var(--orange); }
+footer p { color: var(--text-muted); font-size: 0.85rem; line-height: 1.8; }
+footer a { color: var(--orange); text-decoration: none; }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .nav-links, .nav-cta { display: none; }
+  .hero h1 { font-size: 2.8rem; }
+  .biz-grid { grid-template-columns: 1fr; }
+  .income-row { grid-template-columns: 2fr 1fr; }
+  .income-row .time-val, .income-row .difficulty { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Start<span>Smart</span> PK</div>
+  <ul class="nav-links">
+    <li><a href="#modules">Business Modules</a></li>
+    <li><a href="#tools">Free Tools</a></li>
+    <li><a href="#income">Income Guide</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+  </ul>
+  <a href="#modules" class="nav-cta">Start Now →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-tag">Built for Pakistani Students</div>
+  <h1>
+    Stop waiting.<br>
+    <span class="accent">Start earning.</span>
+    <span class="line2">From your hostel room.</span>
+  </h1>
+  <p class="hero-sub">Complete business modules for Pakistani students — freelancing, AI tools, e-commerce, content creation. Step-by-step guides, real earning potential, free resources. Zero investment required to start.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">5</div><div class="lbl">Business Models</div></div>
+    <div class="hero-stat"><div class="num">$0</div><div class="lbl">Required to Start</div></div>
+    <div class="hero-stat"><div class="num">20+</div><div class="lbl">Free Tools Inside</div></div>
+    <div class="hero-stat"><div class="num">$500+</div><div class="lbl">Monthly Potential (PKR 140k+)</div></div>
+  </div>
+  <div class="hero-btns">
+    <a href="#modules" class="btn-main">Explore All Modules →</a>
+    <a href="#roadmap" class="btn-outline">See 30-Day Roadmap</a>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section id="modules">
+  <div class="sec-label">Business Modules</div>
+  <h2 class="sec-title">5 ways Pakistani students are earning online right now</h2>
+  <p class="sec-sub">Each module includes what the business is, how to start, how much you can earn and all the links you need.</p>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterCards('all', this)">All Models</button>
+    <button class="filter-btn" onclick="filterCards('freelance', this)">Freelancing</button>
+    <button class="filter-btn" onclick="filterCards('ai', this)">AI Business</button>
+    <button class="filter-btn" onclick="filterCards('ecom', this)">E-Commerce</button>
+    <button class="filter-btn" onclick="filterCards('content', this)">Content Creation</button>
+  </div>
+
+  <div class="biz-grid" id="bizGrid">
+
+    <!-- FREELANCING -->
+    <div class="biz-card" data-cat="freelance">
+      <div class="biz-card-top">
+        <div class="biz-icon">💼</div>
+        <span class="biz-badge badge-hot">🔥 Most Popular</span>
+      </div>
+      <div class="biz-card-body">
+        <div class="biz-title">Freelancing on Fiverr & Upwork</div>
+        <div class="biz-tagline">Sell your skills to clients worldwide</div>
+        <p class="biz-desc">Offer services like graphic design, video editing, writing, data entry, social media management or web research. Pakistani freelancers earn an average of $300–$1500/month. You don't need a degree — just one skill.</p>
+        <div class="biz-meta">
+          <div class="meta-item"><span class="meta-val">$5–$500</span><span class="meta-key">Per project</span></div>
+          <div class="meta-item"><span class="meta-val">2 weeks</span><span class="meta-key">To first order</span></div>
+          <div class="meta-item"><span class="meta-val">$0</span><span class="meta-key">To start</span></div>
+        </div>
+        <div class="steps">
+          <div class="steps-title">How to Start</div>
+          <div class="step-row"><div class="step-dot">1</div><div class="step-text">Pick ONE skill: graphic design (Canva), writing, video editing or data entry</div></div>
+          <div class="step-row"><div class="step-dot">2</div><div class="step-text">Create a Fiverr account with a professional photo and bio</div></div>
+          <div class="step-row"><div class="step-dot">3</div><div class="step-text">Create 3 gigs with clear titles, descriptions and sample work</div></div>
+          <div class="step-row"><div class="step-dot">4</div><div class="step-text">Do 2–3 orders at low price to get reviews, then raise prices</div></div>
+          <div class="step-row"><div class="step-dot">5</div><div class="step-text">Connect JazzCash / bank account to withdraw earnings to Pakistan</div></div>
+        </div>
+      </div>
+      <div class="biz-links">
+        <div class="link-row"><span class="link-label">Sign Up</span><a class="biz-link" href="https://www.fiverr.com" target="_blank">fiverr.com — Create Seller Account</a></div>
+        <div class="link-row"><span class="link-label">Alternative</span><a class="biz-link" href="https://www.upwork.com" target="_blank">upwork.com — For larger projects</a></div>
+        <div class="link-row"><span class="link-label">Learn</span><a class="biz-link" href="https://www.coursera.org/search?query=freelancing" target="_blank">Free freelancing courses on Coursera</a></div>
+        <div class="link-row"><span class="link-label">Design Tool</span><a class="biz-link" href="https://www.canva.com" target="_blank">canva.com — Free design tool for beginners</a></div>
+      </div>
+    </div>
+
+    <!-- AI BUSINESS -->
+    <div class="biz-card" data-cat="ai">
+      <div class="biz-card-top">
+        <div class="biz-icon">🤖</div>
+        <span class="biz-badge badge-ai">⚡ Trending 2025</span>
+      </div>
+      <div class="biz-card-body">
+        <div class="biz-title">AI-Powered Services Business</div>
+        <div class="biz-tagline">Use AI tools to deliver services 10x faster</div>
+        <p class="biz-desc">Use ChatGPT, Midjourney and other AI tools to offer services clients pay $50–$500 for — blog writing, social media content, AI-generated images, business proposals, email marketing. You act as the operator, AI does the heavy work.</p>
+        <div class="biz-meta">
+          <div class="meta-item"><span class="meta-val">$50–$500</span><span class="meta-key">Per client</span></div>
+          <div class="meta-item"><span class="meta-val">1 week</span><span class="meta-key">To first client</span></div>
+          <div class="meta-item"><span class="meta-val">$0</span><span class="meta-key">To start</span></div>
+        </div>
+        <div class="steps">
+          <div class="steps-title">How to Start</div>
+          <div class="step-row"><div class="step-dot">1</div><div class="step-text">Choose a niche: blog writing, social media posts, or AI image creation</div></div>
+          <div class="step-row"><div class="step-dot">2</div><div class="step-text">Create sample work using ChatGPT or Midjourney — build a portfolio</div></div>
+          <div class="step-row"><div class="step-dot">3</div><div class="step-text">List your service on Fiverr as "AI Content Writer" or "AI Social Media Manager"</div></div>
+          <div class="step-row"><div class="step-dot">4</div><div class="step-text">Deliver orders within 24 hours — clients love fast turnaround</div></div>
+          <div class="step-row"><div class="step-dot">5</div><div class="step-text">Scale by offering packages: 10 posts/month retainer deals</div></div>
+        </div>
+      </div>
+      <div class="biz-links">
+        <div class="link-row"><span class="link-label">AI Writing</span><a class="biz-link" href="https://chat.openai.com" target="_blank">chat.openai.com — Free ChatGPT account</a></div>
+        <div class="link-row"><span class="link-label">AI Images</span><a class="biz-link" href="https://www.bing.com/images/create" target="_blank">bing.com/images/create — Free AI image generator</a></div>
+        <div class="link-row"><span class="link-label">Automation</span><a class="biz-link" href="https://zapier.com" target="_blank">zapier.com — Automate tasks for clients</a></div>
+        <div class="link-row"><span class="link-label">Sell</span><a class="biz-link" href="https://www.fiverr.com/categories/writing-translation" target="_blank">Fiverr Writing Category — See top sellers</a></div>
+      </div>
+    </div>
+
+    <!-- ECOMMERCE DARAZ -->
+    <div class="biz-card" data-cat="ecom">
+      <div class="biz-card-top">
+        <div class="biz-icon">🛒</div>
+        <span class="biz-badge badge-ecom">💰 High Income</span>
+      </div>
+      <div class="biz-card-body">
+        <div class="biz-title">Daraz Seller / Dropshipping</div>
+        <div class="biz-tagline">Sell products online without a physical store</div>
+        <p class="biz-desc">List products on Daraz (Pakistan's Amazon) without keeping stock. Find suppliers on AliExpress or local wholesale markets, list their products, take orders and have them delivered. Start with as little as PKR 5,000.</p>
+        <div class="biz-meta">
+          <div class="meta-item"><span class="meta-val">PKR 20k+</span><span class="meta-key">Monthly potential</span></div>
+          <div class="meta-item"><span class="meta-val">1 month</span><span class="meta-key">To first sale</span></div>
+          <div class="meta-item"><span class="meta-val">PKR 5k</span><span class="meta-key">Minimum to start</span></div>
+        </div>
+        <div class="steps">
+          <div class="steps-title">How to Start</div>
+          <div class="step-row"><div class="step-dot">1</div><div class="step-text">Register as a seller at seller.daraz.pk with your CNIC and bank account</div></div>
+          <div class="step-row"><div class="step-dot">2</div><div class="step-text">Find trending products: phone accessories, kitchen items, beauty products</div></div>
+          <div class="step-row"><div class="step-dot">3</div><div class="step-text">Source from Urdu Bazaar Lahore or wholesale markets in your city</div></div>
+          <div class="step-row"><div class="step-dot">4</div><div class="step-text">List with good photos (use your phone) and competitive prices</div></div>
+          <div class="step-row"><div class="step-dot">5</div><div class="step-text">Daraz handles payment and delivery — you just ship the product</div></div>
+        </div>
+      </div>
+      <div class="biz-links">
+        <div class="link-row"><span class="link-label">Start Here</span><a class="biz-link" href="https://seller.daraz.pk" target="_blank">seller.daraz.pk — Register as seller</a></div>
+        <div class="link-row"><span class="link-label">Source</span><a class="biz-link" href="https://www.aliexpress.com" target="_blank">aliexpress.com — Find cheap products to resell</a></div>
+        <div class="link-row"><span class="link-label">Research</span><a class="biz-link" href="https://www.daraz.pk/catalog/" target="_blank">Daraz bestsellers — See what's trending</a></div>
+        <div class="link-row"><span class="link-label">Learn</span><a class="biz-link" href="https://university.daraz.pk" target="_blank">university.daraz.pk — Free seller training</a></div>
+      </div>
+    </div>
+
+    <!-- CONTENT CREATION -->
+    <div class="biz-card" data-cat="content">
+      <div class="biz-card-top">
+        <div class="biz-icon">📱</div>
+        <span class="biz-badge badge-content">🎬 Creator Economy</span>
+      </div>
+      <div class="biz-card-body">
+        <div class="biz-title">YouTube / TikTok Content Creation</div>
+        <div class="biz-tagline">Build an audience, earn through ads and sponsorships</div>
+        <p class="biz-desc">Start a YouTube channel or TikTok page on a topic you know — study tips, tech reviews, cooking, campus life, or even tutorials in Urdu. Pakistani creators earn $100–$2000/month through ads, brand deals and affiliate links.</p>
+        <div class="biz-meta">
+          <div class="meta-item"><span class="meta-val">$100–$2k</span><span class="meta-key">Monthly (after growth)</span></div>
+          <div class="meta-item"><span class="meta-val">3–6 months</span><span class="meta-key">To first earnings</span></div>
+          <div class="meta-item"><span class="meta-val">$0</span><span class="meta-key">Phone camera is enough</span></div>
+        </div>
+        <div class="steps">
+          <div class="steps-title">How to Start</div>
+          <div class="step-row"><div class="step-dot">1</div><div class="step-text">Pick a niche you can talk about for 100 videos: student life, tech, food, study tips</div></div>
+          <div class="step-row"><div class="step-dot">2</div><div class="step-text">Create a YouTube channel or TikTok account with a clear name and bio</div></div>
+          <div class="step-row"><div class="step-dot">3</div><div class="step-text">Post consistently — 2 videos per week minimum for first 3 months</div></div>
+          <div class="step-row"><div class="step-dot">4</div><div class="step-text">Use CapCut (free) to edit videos on your phone — no laptop needed</div></div>
+          <div class="step-row"><div class="step-dot">5</div><div class="step-text">At 1000 subscribers, apply for YouTube monetization and brand deals</div></div>
+        </div>
+      </div>
+      <div class="biz-links">
+        <div class="link-row"><span class="link-label">Create</span><a class="biz-link" href="https://studio.youtube.com" target="_blank">studio.youtube.com — Start your channel</a></div>
+        <div class="link-row"><span class="link-label">Edit Free</span><a class="biz-link" href="https://www.capcut.com" target="_blank">capcut.com — Free video editor (phone + PC)</a></div>
+        <div class="link-row"><span class="link-label">Thumbnails</span><a class="biz-link" href="https://www.canva.com/create/youtube-thumbnails/" target="_blank">Canva YouTube Thumbnail Maker — Free</a></div>
+        <div class="link-row"><span class="link-label">Grow</span><a class="biz-link" href="https://vidiq.com" target="_blank">vidiq.com — Free YouTube keyword research</a></div>
+      </div>
+    </div>
+
+    <!-- PRINT ON DEMAND -->
+    <div class="biz-card" data-cat="ecom">
+      <div class="biz-card-top">
+        <div class="biz-icon">👕</div>
+        <span class="biz-badge badge-free">✅ Zero Risk</span>
+      </div>
+      <div class="biz-card-body">
+        <div class="biz-title">Print-on-Demand Store</div>
+        <div class="biz-tagline">Design products, earn when someone buys — no stock needed</div>
+        <p class="biz-desc">Create designs using Canva and sell them on t-shirts, mugs, phone cases through Redbubble or Printful. You upload the design, they print and ship when someone orders. You earn a commission. Zero upfront cost, zero risk.</p>
+        <div class="biz-meta">
+          <div class="meta-item"><span class="meta-val">$2–$10</span><span class="meta-key">Per sale commission</span></div>
+          <div class="meta-item"><span class="meta-val">3 days</span><span class="meta-key">To set up store</span></div>
+          <div class="meta-item"><span class="meta-val">$0</span><span class="meta-key">Completely free</span></div>
+        </div>
+        <div class="steps">
+          <div class="steps-title">How to Start</div>
+          <div class="step-row"><div class="step-dot">1</div><div class="step-text">Create 10 designs using Canva — funny quotes, university themes, Pakistani culture</div></div>
+          <div class="step-row"><div class="step-dot">2</div><div class="step-text">Create a free account on Redbubble and upload your designs</div></div>
+          <div class="step-row"><div class="step-dot">3</div><div class="step-text">Set your profit margin — Redbubble handles all printing and shipping</div></div>
+          <div class="step-row"><div class="step-dot">4</div><div class="step-text">Share your store link on Instagram and WhatsApp groups</div></div>
+          <div class="step-row"><div class="step-dot">5</div><div class="step-text">Withdraw earnings via PayPal once you reach $20</div></div>
+        </div>
+      </div>
+      <div class="biz-links">
+        <div class="link-row"><span class="link-label">Sell Here</span><a class="biz-link" href="https://www.redbubble.com/sell" target="_blank">redbubble.com/sell — Free store setup</a></div>
+        <div class="link-row"><span class="link-label">Design</span><a class="biz-link" href="https://www.canva.com" target="_blank">canva.com — Design your products free</a></div>
+        <div class="link-row"><span class="link-label">Alternative</span><a class="biz-link" href="https://www.printful.com" target="_blank">printful.com — Connect to your own store</a></div>
+        <div class="link-row"><span class="link-label">Payment</span><a class="biz-link" href="https://www.paypal.com/pk" target="_blank">paypal.com/pk — Receive international payments</a></div>
+      </div>
+    </div>
+
+    <!-- INSTAGRAM / SOCIAL MEDIA MGMT -->
+    <div class="biz-card" data-cat="freelance">
+      <div class="biz-card-top">
+        <div class="biz-icon">📊</div>
+        <span class="biz-badge badge-hot">🔥 Easy Start</span>
+      </div>
+      <div class="biz-card-body">
+        <div class="biz-title">Social Media Management</div>
+        <div class="biz-tagline">Manage Instagram & Facebook pages for local businesses</div>
+        <p class="biz-desc">Local restaurants, salons, clothing brands and shops in Pakistan need someone to manage their Instagram. Charge PKR 8,000–25,000/month per client. You create posts with Canva, schedule them and reply to comments. 2 clients = PKR 50,000/month.</p>
+        <div class="biz-meta">
+          <div class="meta-item"><span class="meta-val">PKR 8–25k</span><span class="meta-key">Per client/month</span></div>
+          <div class="meta-item"><span class="meta-val">1–2 weeks</span><span class="meta-key">To first client</span></div>
+          <div class="meta-item"><span class="meta-val">$0</span><span class="meta-key">Just your phone</span></div>
+        </div>
+        <div class="steps">
+          <div class="steps-title">How to Start</div>
+          <div class="step-row"><div class="step-dot">1</div><div class="step-text">Create a sample Instagram page for a fake restaurant using Canva — this is your portfolio</div></div>
+          <div class="step-row"><div class="step-dot">2</div><div class="step-text">Walk into 5 local businesses and show them your sample work</div></div>
+          <div class="step-row"><div class="step-dot">3</div><div class="step-text">Offer first month at PKR 5,000 to get your first testimonial</div></div>
+          <div class="step-row"><div class="step-dot">4</div><div class="step-text">Use Buffer (free) to schedule posts in advance — saves you time</div></div>
+          <div class="step-row"><div class="step-dot">5</div><div class="step-text">Raise rates after 3 months once you have results to show</div></div>
+        </div>
+      </div>
+      <div class="biz-links">
+        <div class="link-row"><span class="link-label">Design</span><a class="biz-link" href="https://www.canva.com/social-media/" target="_blank">canva.com — Free social media templates</a></div>
+        <div class="link-row"><span class="link-label">Schedule</span><a class="biz-link" href="https://buffer.com" target="_blank">buffer.com — Free post scheduling tool</a></div>
+        <div class="link-row"><span class="link-label">Analytics</span><a class="biz-link" href="https://metricool.com" target="_blank">metricool.com — Free social media analytics</a></div>
+        <div class="link-row"><span class="link-label">Find Clients</span><a class="biz-link" href="https://www.facebook.com/groups/" target="_blank">Facebook business groups in your city</a></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FREE TOOLS -->
+<section class="tools-section" id="tools">
+  <div class="sec-label">Free Toolkit</div>
+  <h2 class="sec-title">20+ free tools to run your business</h2>
+  <p class="sec-sub">Every tool below is 100% free to use. No credit card required.</p>
+
+  <div class="tools-grid">
+    <a class="tool-card" href="https://www.canva.com" target="_blank"><div class="tool-icon">🎨</div><div><div class="tool-name">Canva</div><div class="tool-use">Design graphics, logos, posts</div></div></a>
+    <a class="tool-card" href="https://chat.openai.com" target="_blank"><div class="tool-icon">🤖</div><div><div class="tool-name">ChatGPT</div><div class="tool-use">Write content, emails, ideas</div></div></a>
+    <a class="tool-card" href="https://www.capcut.com" target="_blank"><div class="tool-icon">🎬</div><div><div class="tool-name">CapCut</div><div class="tool-use">Edit videos on phone or PC</div></div></a>
+    <a class="tool-card" href="https://buffer.com" target="_blank"><div class="tool-icon">📅</div><div><div class="tool-name">Buffer</div><div class="tool-use">Schedule social media posts</div></div></a>
+    <a class="tool-card" href="https://www.notion.so" target="_blank"><div class="tool-icon">📋</div><div><div class="tool-name">Notion</div><div class="tool-use">Manage clients and tasks</div></div></a>
+    <a class="tool-card" href="https://www.grammarly.com" target="_blank"><div class="tool-icon">✍️</div><div><div class="tool-name">Grammarly</div><div class="tool-use">Fix grammar in your writing</div></div></a>
+    <a class="tool-card" href="https://www.bing.com/images/create" target="_blank"><div class="tool-icon">🖼️</div><div><div class="tool-name">Bing Image Creator</div><div class="tool-use">Free AI image generation</div></div></a>
+    <a class="tool-card" href="https://trello.com" target="_blank"><div class="tool-icon">📌</div><div><div class="tool-name">Trello</div><div class="tool-use">Track your projects and orders</div></div></a>
+    <a class="tool-card" href="https://vidiq.com" target="_blank"><div class="tool-icon">📈</div><div><div class="tool-name">VidIQ</div><div class="tool-use">YouTube keyword research</div></div></a>
+    <a class="tool-card" href="https://www.remove.bg" target="_blank"><div class="tool-icon">✂️</div><div><div class="tool-name">Remove.bg</div><div class="tool-use">Remove image backgrounds free</div></div></a>
+    <a class="tool-card" href="https://mailchimp.com" target="_blank"><div class="tool-icon">📧</div><div><div class="tool-name">Mailchimp</div><div class="tool-use">Send email newsletters free</div></div></a>
+    <a class="tool-card" href="https://www.loom.com" target="_blank"><div class="tool-icon">🎥</div><div><div class="tool-name">Loom</div><div class="tool-use">Record screen videos for clients</div></div></a>
+    <a class="tool-card" href="https://www.paypal.com/pk" target="_blank"><div class="tool-icon">💳</div><div><div class="tool-name">PayPal Pakistan</div><div class="tool-use">Receive international payments</div></div></a>
+    <a class="tool-card" href="https://www.jazzcash.com.pk" target="_blank"><div class="tool-icon">📲</div><div><div class="tool-name">JazzCash</div><div class="tool-use">Receive local payments</div></div></a>
+    <a class="tool-card" href="https://www.google.com/intl/en_pk/forms/about/" target="_blank"><div class="tool-icon">📝</div><div><div class="tool-name">Google Forms</div><div class="tool-use">Collect client requirements</div></div></a>
+    <a class="tool-card" href="https://www.hubspot.com/products/crm" target="_blank"><div class="tool-icon">🤝</div><div><div class="tool-name">HubSpot Free CRM</div><div class="tool-use">Track clients and follow-ups</div></div></a>
+  </div>
+</section>
+
+<!-- INCOME TABLE -->
+<section class="income-section" id="income">
+  <div class="sec-label">Income Guide</div>
+  <h2 class="sec-title">How much can you realistically earn?</h2>
+  <p class="sec-sub">Real numbers from Pakistani students and young professionals. Based on 2024–2025 data.</p>
+
+  <div class="income-table">
+    <div class="income-row header">
+      <div>Business Model</div>
+      <div>Monthly Potential</div>
+      <div>Difficulty</div>
+      <div>Time to Earn</div>
+    </div>
+    <div class="income-row">
+      <div class="biz-name-cell">💼 Freelancing (Fiverr)</div>
+      <div class="income-val good">$200–$1,500</div>
+      <div class="difficulty diff-med">⚡ Medium</div>
+      <div class="time-val">2–4 weeks</div>
+    </div>
+    <div class="income-row">
+      <div class="biz-name-cell">🤖 AI Services</div>
+      <div class="income-val good">$150–$800</div>
+      <div class="difficulty diff-easy">✅ Easy</div>
+      <div class="time-val">1–2 weeks</div>
+    </div>
+    <div class="income-row">
+      <div class="biz-name-cell">🛒 Daraz Selling</div>
+      <div class="income-val mid">PKR 15k–80k</div>
+      <div class="difficulty diff-med">⚡ Medium</div>
+      <div class="time-val">3–6 weeks</div>
+    </div>
+    <div class="income-row">
+      <div class="biz-name-cell">📱 YouTube / TikTok</div>
+      <div class="income-val mid">$50–$2,000</div>
+      <div class="difficulty diff-hard">🔥 Hard</div>
+      <div class="time-val">3–6 months</div>
+    </div>
+    <div class="income-row">
+      <div class="biz-name-cell">👕 Print-on-Demand</div>
+      <div class="income-val mid">$30–$300</div>
+      <div class="difficulty diff-easy">✅ Easy</div>
+      <div class="time-val">2–4 weeks</div>
+    </div>
+    <div class="income-row">
+      <div class="biz-name-cell">📊 Social Media Mgmt</div>
+      <div class="income-val good">PKR 20k–70k</div>
+      <div class="difficulty diff-easy">✅ Easy</div>
+      <div class="time-val">1–2 weeks</div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="roadmap-section" id="roadmap">
+  <div class="sec-label">Action Plan</div>
+  <h2 class="sec-title">Your 30-day startup roadmap</h2>
+  <p class="sec-sub">Follow this exactly. 30 days from today you'll have a running online business.</p>
+
+  <div class="roadmap">
+    <div class="rm-item">
+      <div class="rm-dot">1</div>
+      <div class="rm-content">
+        <div class="rm-week">Week 1 — Days 1–7</div>
+        <div class="rm-title">Pick your model & set up accounts</div>
+        <p class="rm-desc">Choose ONE business model from this page — don't try all five at once. Create your accounts on Fiverr, YouTube or Daraz. Set up Canva, ChatGPT and the tools for your chosen model. Spend 1 hour every day learning through YouTube tutorials.</p>
+      </div>
+    </div>
+    <div class="rm-item">
+      <div class="rm-dot">2</div>
+      <div class="rm-content">
+        <div class="rm-week">Week 2 — Days 8–14</div>
+        <div class="rm-title">Build your first sample work or listing</div>
+        <p class="rm-desc">Create 3 sample projects or product listings. For freelancers: make 3 Fiverr gigs. For Daraz: list 5 products. For content creators: upload your first 2 videos. Don't wait for them to be perfect — done is better than perfect.</p>
+      </div>
+    </div>
+    <div class="rm-item">
+      <div class="rm-dot">3</div>
+      <div class="rm-content">
+        <div class="rm-week">Week 3 — Days 15–21</div>
+        <div class="rm-title">Get your first client or sale</div>
+        <p class="rm-desc">Actively market yourself. Share your Fiverr gig link in WhatsApp groups. Tell 20 people about your service. For social media managers: approach 5 local businesses in person. Offer a discount for the first client in exchange for a review.</p>
+      </div>
+    </div>
+    <div class="rm-item">
+      <div class="rm-dot">4</div>
+      <div class="rm-content">
+        <div class="rm-week">Week 4 — Days 22–30</div>
+        <div class="rm-title">Deliver, collect review, reinvest</div>
+        <p class="rm-desc">Complete your first order with extreme quality. Ask for a 5-star review — this is the most important thing in week 4. Use your first earnings to upgrade one tool or invest in a small ad. By day 30 you have proof of concept and real momentum.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Start<span>Smart</span> PK</div>
+  <p>Built for Pakistani students who are done waiting and ready to start.<br>
+  From Bahawalpur to the world — one business at a time. 🚀<br><br>
+  Created by <strong style="color:var(--orange)">Noor-Ul-Huda</strong> · Software Engineering Student · 2025<br>
+  <a href="https://github.com/noorulhuda-swe">GitHub</a> &nbsp;·&nbsp;
+  <a href="https://noorulhuda-swe.github.io/edubridge">EduBridge — Study Abroad Guide</a>
+  </p>
+</footer>
+
+<script>
+function filterCards(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.biz-card').forEach(card => {
+    if (cat === 'all' || card.dataset.cat === cat) {
+      card.style.display = 'flex';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+</script>
+</body>
+</html>
